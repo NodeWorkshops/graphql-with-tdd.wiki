@@ -24,7 +24,15 @@ git checkout 02-configure-express
 ```
 
 # Verification
-At this point the `graphql-with-tdd` folder should contain a `.gitignore` file.
+At this point the `graphql-with-tdd` folder should only contain a `.gitignore` file and the `.git` folder.
+
+```
+$ ls -al
+./
+../
+.git/
+.gitignore
+```
 
 If you don't have this, please ask for help... 
 
