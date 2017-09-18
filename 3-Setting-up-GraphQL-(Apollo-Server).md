@@ -107,9 +107,9 @@ In this section we configured a GrpahQL server - this was the Apollo Server impl
 
 
 
-If you have had any trouble getting this working, feel free to switch to branch: 03-configure-apollo-server
+If you have had any trouble getting this working, feel free to switch to branch: 03-configure-apollo-server-solution
 ```
-git checkout 03-configure-apollo-server
+git checkout 03-configure-apollo-server-solution
 ```
 
 
