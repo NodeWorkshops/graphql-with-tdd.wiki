@@ -12,7 +12,7 @@ v8.1.3
 
 # Clone the repo
 Clone the following repo: https://github.com/NodeWorkshops/graphql-with-tdd
-After cloning the repo, switch to '01-configure-express'
+After cloning the repo, switch to '02-configure-express'
 
 To achieve this, one your terminal\shell and navigate to a directory where you want to place the repo.
 Then use:
@@ -20,7 +20,7 @@ Then use:
 ```
 git clone https://github.com/NodeWorkshops/graphql-with-tdd.git
 cd graphql-with-tdd
-git checkout 01-configure-express
+git checkout 02-configure-express
 ```
 
 # Verification
