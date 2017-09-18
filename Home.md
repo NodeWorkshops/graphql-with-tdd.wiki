@@ -6,7 +6,8 @@ Index
 1. Get the repo
 2. Setting up express
 3. Setting up our first example GraphQL endpoint
-4. Setting up our second example GraphQL endpoint
-5. Configuring GraphiQL
+4. Configuring GraphiQL
+5. Setting up our second example GraphQL endpoint
+
 
 
