@@ -81,7 +81,7 @@ Configure postman to do a `POST` to `http://localhost:3000/graphql`
 
 Under the body tab, choose `raw` and `JSON (application/json)`
 
-Withing the body text box enter the following JSON:
+Within the body text box enter the following JSON:
 
 ```json
 {
@@ -99,7 +99,9 @@ Click `Send`, and scroll down to the bottom to see the response, which should lo
 }
 ```
 
+## What have I done?
 
+In this section we configured a GrpahQL server - this was the Apollo Server implementation. In the Apollo server the schema is defined by defining `types` and related `resolver` functions. These are combined by `makeExecutableSchema` to create a GraphQL schema which Apollo Server (graphqlExpress) can use. We will dig a bit deeper into `types` and `resolver` functions in later sections.  
 
 
 
