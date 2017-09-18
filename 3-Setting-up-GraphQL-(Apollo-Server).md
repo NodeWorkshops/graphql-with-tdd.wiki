@@ -19,7 +19,7 @@ Once those packages are installed, edit `./src/server.js` to look as follows:
 const express = require('express')
 const bodyparser = require('body-parser') 
 const { graphqlExpress } = require('apollo-server-express') // this is using Object destructuring -  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
-
+// the line is above is the same as: const graphqlExpress = require('apollo-server-express').graphqlExpress
 
 const PORT = 3000
 
