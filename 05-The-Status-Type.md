@@ -62,7 +62,7 @@ const resolvers = {
 }
 ```
 
-In Apollo Server the resolver is defined with a matching key of the type, and then each field is assigned a function which is used to resolve the type. In this case, the argument being passed into each of these methods is the object that was returned from the `status` query i.e. `{ code: 200, msg: "OK" }`.
+In Apollo Server the resolver is defined with a matching key of the type, and then each field is assigned a function which is used to resolve the value of that field. In this case, the argument being passed into each of these methods is the object that was returned from the `status` query i.e. `{ code: 200, msg: "OK" }`.
 
 Test this out in GraphiQL - you might need to refresh the browser
 
