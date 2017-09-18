@@ -13,12 +13,12 @@ npm install --save graphql apollo-server-express graphql-tools body-parser
 
 ```
 
-Once those packages are installed, edit `server.js` to look as follows:
+Once those packages are installed, edit `./src/server.js` to look as follows:
 
 ```javascript
 const express = require('express')
-const bodyparser = require('body-parser')
-const graphqlExpress = require('apollo-server-express')
+const bodyparser = require('body-parser') 
+const { graphqlExpress } = require('apollo-server-express') // this is using Object destructuring -  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
 
 
 const PORT = 3000
@@ -33,6 +33,77 @@ app.use('/graphql', bodyParser.json(), graphqlExpress({ schema: graphQLSchema })
 console.log(`Express running on ${PORT}`)
 app.listen(PORT)
 ```
+
+This sets up Apollo Server as express middle-ware. The Apollo Server will handle all `POST` requests to `/graphql`. We will will look at this code in more detail later, for now we just want to get a running example up. We can't use this endpoint yet as we are missing a schema - which is needed by any GrpahQL server.
+
+In this section we will create a minimal schema to manually test the GraphQL setup. First we create the types and the resolvers in `./src/server.js`
+
+```javascript
+const express = require('express')
+const bodyparser = require('body-parser')
+const { graphqlExpress } = require('apollo-server-express')
+const { makeExecutableSchema } = require('graphql-tools')
+
+
+const PORT = 3000
+
+const app = express()
+
+const typeDefs = `
+  type Query {
+    status: String    
+  }
+`
+
+const resolvers = {
+  Query: {
+    status: () => "GrpahQL status: OK"
+  }
+}
+
+const graphQLSchema =  makeExecutableSchema({
+  typeDefs,
+  resolvers,
+});
+
+app.get('/status', (req, res) => res.send('Express status: OK'))
+app.use('/graphql', bodyparser.json(), graphqlExpress({ schema: graphQLSchema }))
+
+console.log(`Express running on ${PORT}`)
+app.listen(PORT)
+```
+
+**Verification**
+
+Before diving deeper, let's test this to see if it works. We need to make a `POST` request, which means it is easier to test this in Postman or curl. We will use Postman - https://www.getpostman.com/
+
+Configure postman to do a `POST` to `http://localhost:3000/graphql`
+
+Under the body tab, choose `raw` and `JSON (application/json)`
+
+Withing the body text box enter the following JSON:
+
+```json
+{
+	"query": "query  { status }"
+}
+```
+
+Click `Send`, and scroll down to the bottom to see the response, which should look like this:
+
+```json
+{
+    "data": {
+        "status": "GrpahQL status: OK"
+    }
+}
+```
+
+
+
+
+
+
 
 
 
