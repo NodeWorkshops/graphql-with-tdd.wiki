@@ -10,7 +10,7 @@ The key line
 ```javascript 
 const express = require('express')
 const bodyparser = require('body-parser')
-<b>const { graphqlExpress, graphiqlExpress } = require('apollo-server-express')</b>
+const { graphqlExpress, graphiqlExpress } = require('apollo-server-express') // <--- take note
 const { makeExecutableSchema } = require('graphql-tools')
 
 
@@ -37,7 +37,7 @@ const graphQLSchema =  makeExecutableSchema({
 
 app.get('/status', (req, res) => res.send('Express status: OK'))
 
-app.use('/graphiql', graphiqlExpress({ endpointURL: '/graphql' }));
+app.use('/graphiql', graphiqlExpress({ endpointURL: '/graphql' })); // <--- take note
 app.use('/graphql', bodyparser.json(), graphqlExpress({ schema: graphQLSchema }))
 
 console.log(`Express running on ${PORT}`)
