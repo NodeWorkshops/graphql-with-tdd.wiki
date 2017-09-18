@@ -8,3 +8,4 @@ Index
 3. Setting up our second example GraphQL endpoint
 4. Configuring GraphiQL
 
+
