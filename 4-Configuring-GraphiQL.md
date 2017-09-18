@@ -3,12 +3,14 @@ One of the key benefits of GrpahQL is the tooling. GraphiQL is great example of 
 
 To use GraphiQL within Apollo Server we need use `graphiqlExpress` from `apollo-server-express` and configure it as middleware.
 
-./src/server.js - The key lines are 3 and 30
+The key line
+
+./src/server.js 
 
 ```javascript 
 const express = require('express')
 const bodyparser = require('body-parser')
-const { graphqlExpress, graphiqlExpress } = require('apollo-server-express')
+<b>const { graphqlExpress, graphiqlExpress } = require('apollo-server-express')</b>
 const { makeExecutableSchema } = require('graphql-tools')
 
 
