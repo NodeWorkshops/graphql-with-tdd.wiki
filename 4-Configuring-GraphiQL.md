@@ -46,3 +46,16 @@ app.listen(PORT)
 ```
 
 
+**Verification**
+
+To test this, open your browser and go to: http://localhost:3000/graphiql
+
+In the left column type the following:
+```
+{
+  status
+}
+```
+You might notice the type assistance. 
+
+Run the query by pressing the `play` button and the result will appear on the right. 
