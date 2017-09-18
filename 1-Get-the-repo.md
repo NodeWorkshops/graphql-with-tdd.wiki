@@ -1,4 +1,4 @@
-# Prerequisite
+# Prerequisites
 Make sure you have:
 * Git version 1.6.6 or later
 * Node version 8 or later (older versions might be fine, but this workshop was only tested on V 8.1.3)
