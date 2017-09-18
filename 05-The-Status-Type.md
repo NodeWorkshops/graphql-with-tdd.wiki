@@ -67,7 +67,7 @@ In Apollo Server the resolver is defined with a matching key of the type, and th
 Test this out in GraphiQL - you might need to refresh the browser
 
 ./src/server.js
-```javascipt
+```javascript
 const express = require('express')
 const bodyparser = require('body-parser')
 const { graphqlExpress, graphiqlExpress } = require('apollo-server-express')
@@ -113,3 +113,5 @@ console.log(`Express running on ${PORT}`)
 app.listen(PORT)
 ```
 
+// WIP
+The status query is returning an object with an id - that matches the type definition (and it is a scalar), we don't need to explicitly add a resolver for it. 
