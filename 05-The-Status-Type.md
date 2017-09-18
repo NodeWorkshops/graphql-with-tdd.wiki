@@ -26,7 +26,7 @@ const typeDefs = `
 
 Notice that the `status` query is now returning a `Status` type and not a `String`. In GraphQL `String` is a scalar type (a single entity) while `Status` is a non-scalar type. This means we need to provide a way for GraphQL to construct a `Status` object. This is done through the use of `resolvers`.
 
-Our current resolver looks like this:
+Our current set of resolvers looks like this:
 ```javascript
 const resolvers = {
   Query: {
