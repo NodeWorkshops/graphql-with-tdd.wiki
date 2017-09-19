@@ -197,3 +197,5 @@ GraphiQL response
 ```
 
 ### checkpoint
+
+The solution can be found on branch 07-more-on-types-and-resolvers
