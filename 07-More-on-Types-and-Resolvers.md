@@ -50,7 +50,7 @@ console.log(`Express running on ${PORT}`)
 app.listen(PORT)
 ```
 
-At the moment we have one entry point. This is the `status` query defined in `typeDefs` with the key `Query`. As explained in [grpahql.org](http://graphql.org/learn/execution/#trivial-resolvers) 
+At the moment we have one entry point. This is the `status` query defined in the `Query` type. As explained in [grpahql.org](http://graphql.org/learn/execution/#trivial-resolvers) 
 
 > You can think of each field in a GraphQL query as a function or method of the previous type which returns the next type. In fact, this is exactly how GraphQL works. Each field on each type is backed by a function called the resolver which is provided by the GraphQL server developer. When a field is executed, the corresponding resolver is called to produce the next value.
 
