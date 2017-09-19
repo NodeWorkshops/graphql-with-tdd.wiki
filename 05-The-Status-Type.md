@@ -132,7 +132,7 @@ The status query is returning an object with an id - that matches the type defin
 
 ### Exercise 5.1. last-updated
 
-Add another field to the `Status` type called `lastUpdated`. This field should return the a time stamp of when the request was fulfilled (when the response was sent). 
+Add another field to the `Status` type called `lastUpdated`. This field should return the a time stamp of when the request was fulfilled (when the response was sent). Implement the required functionality for the server to render this value as part of the `status` query.
 
 _Hint:_ look at the default scalar types 
 
