@@ -62,9 +62,13 @@ In our case, the execution begins in the `Query.status` resolver. The schema for
 
 As with most aspects of GrpahQL, it is easier to understand these concepts through examples. In this section we will add a second entry to the `Query` type which will give the clients (GrpahiQL) an alternative key to query on.
 
-Exercise 7.1 Add a new query which returns the host name of the server
+## Exercise 7.1 Add a new query which returns the host name of the server
 
 Node gives us a way to obtain the host name of the server - https://nodejs.org/docs/latest/api/os.html#os_os_hostname
 
-To use this you need to require it near the top of `./src/server`
+To use this you need to require it near the top of `./src/server`: `const os = require('os')`. Then you can use all the functions of `os`.
+
+The goal of this exercise is to create a new query that will allow is to query the server for various properties.  
+
+
 
