@@ -2,7 +2,7 @@ Picking up from the last section we have:
 
 ./src/server.js
 
-```
+```javascript
 const express = require('express')
 const bodyparser = require('body-parser')
 const { graphqlExpress, graphiqlExpress } = require('apollo-server-express')
