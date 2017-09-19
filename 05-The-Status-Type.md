@@ -29,6 +29,7 @@ Notice that the `status` query is now returning a `Status` type and not a `Strin
 * **Float**: A signed double-precision floating-point value.
 * **String**: A UTF‐8 character sequence.
 * **ID**: The ID scalar type represents a unique identifier, often used to refetch an object or as the key for a cache. The ID type is serialized in the same way as a String; however, defining it as an ID signifies that it is not intended to be human‐readable.
+
 Reference: http://graphql.org/learn/schema/#scalar-types
 
 These are the default scalar types, however it is also possible to define custom scalar types. This is not in the scope of this section.
@@ -128,6 +129,12 @@ Test this out in GraphiQL - _you might need to refresh the browser_
 
 // WIP
 The status query is returning an object with an id - that matches the type definition (and it is a scalar), we don't need to explicitly add a resolver for it. 
+
+### Exercise 5.1. last-updated
+
+Add another field to the `Status` type called `lastUpdated`. This field should return the a time stamp of when the request was fulfilled (when the response was sent). 
+
+_Hint:_ look at the default scalar types 
 
 ### Checkpoint
 If you want to grab the solution for this section change to branch: `git checkout 05-the-status-type-solution`
