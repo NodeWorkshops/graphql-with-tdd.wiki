@@ -111,11 +111,11 @@ Modify the code so that these details of the first CPU\core are provided.
 An example GraphQL query is: 
 ```
 {
-	serverDetails {
+  serverDetails {
     hostName
-    osType,
+    osType
     CPU {
-      model,
+      model
       speed
     }
   }
@@ -123,9 +123,72 @@ An example GraphQL query is:
 ```
 
 
+## Exercise 7.4 Update the 'server details' query to return details of ALL CPUs\cores installed on the server
+
+In order to return all CPUs\cors we need change the `Server` type to have an array. Assuming you have the following `Server` type:
+
+```
+  type Server {
+    hostName: String,
+    osType: String,
+    CPU: CPU
+  }
+```
   
+Change it to:
 
-  
+```
+  type Server {
+    hostName: String,
+    osType: String,
+    CPUList: [CPU]
+  }
+```
 
+Now make the relevant resolver return an array of CPUs\cores.
 
+Compare your results to the following query and response:
 
+GraphiQL request
+```
+{
+	serverDetails {
+    hostName
+    osType
+    CPUList {
+      model
+      speed
+    }
+  }
+}
+```
+GraphiQL response
+
+```json
+{
+  "data": {
+    "serverDetails": {
+      "hostName": "LWDL-DARYN0317",
+      "osType": "Windows_NT",
+      "CPUList": [
+        {
+          "model": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+          "speed": 2904
+        },
+        {
+          "model": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+          "speed": 2904
+        },
+        {
+          "model": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+          "speed": 2904
+        },
+        {
+          "model": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+          "speed": 2904
+        }
+      ]
+    }
+  }
+}
+```
