@@ -25,10 +25,10 @@ const typeDefs = `
 ```
 
 Notice that the `status` query is now returning a `Status` type and not a `String`. In GraphQL `String` is a scalar type. A scalar type is a primitive value in GraphQL, [they represent the leaves of the query](http://graphql.org/learn/schema/#scalar-types). The default scalar types are:
-* Int: A signed 32‐bit integer.
-* Float: A signed double-precision floating-point value.
-* String: A UTF‐8 character sequence.
-* ID: The ID scalar type represents a unique identifier, often used to refetch an object or as the key for a cache. The ID type is serialized in the same way as a String; however, defining it as an ID signifies that it is not intended to be human‐readable.
+* **Int**: A signed 32‐bit integer.
+* **Float**: A signed double-precision floating-point value.
+* **String**: A UTF‐8 character sequence.
+* **ID**: The ID scalar type represents a unique identifier, often used to refetch an object or as the key for a cache. The ID type is serialized in the same way as a String; however, defining it as an ID signifies that it is not intended to be human‐readable.
 Reference: http://graphql.org/learn/schema/#scalar-types
 
 These are the default scalar types, however it is also possible to define custom scalar types. This is not in the scope of this section.
