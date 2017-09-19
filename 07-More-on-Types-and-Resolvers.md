@@ -56,6 +56,15 @@ At the moment we have one entry point. This is the `status` query defined in the
 
 > If a field produces a scalar value like a string or number, then the execution completes. However if a field produces an object value then the query will contain another selection of fields which apply to that object. This continues until scalar values are reached. GraphQL queries always end at scalar values.
 
+TODO: make this make sense
 In our case, the execution begins in the `Query.status` resolver. The schema for that _tells_ grpahQL that `status` will return a value of `Status` - this is a non-scalar type. Therefore GraphQL will use the relevant resolvers defined under `Status` to obtain an object conforming to the `Status` type. All the fields within the `Status` type are scalar, so the execution will stop after the `Status` resolvers have completed. 
+----
 
 As with most aspects of GrpahQL, it is easier to understand these concepts through examples. In this section we will add a second entry to the `Query` type which will give the clients (GrpahiQL) an alternative key to query on.
+
+Exercise 7.1 Add a new query which returns the host name of the server
+
+Node gives us a way to obtain the host name of the server - https://nodejs.org/docs/latest/api/os.html#os_os_hostname
+
+To use this you need to require it near the top of `./src/server`
+
