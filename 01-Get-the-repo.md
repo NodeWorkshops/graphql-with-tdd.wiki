@@ -14,7 +14,7 @@ v8.1.3
 Clone the following repo: https://github.com/NodeWorkshops/graphql-with-tdd
 After cloning the repo, switch to '02-configure-express'
 
-To achieve this, one your terminal\shell and navigate to a directory where you want to place the repo.
+To achieve this, open your terminal\shell and navigate to a directory where you want to place the repo.
 Then use:
 
 ```
