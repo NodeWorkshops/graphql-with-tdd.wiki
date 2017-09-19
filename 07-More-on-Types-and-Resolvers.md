@@ -196,6 +196,23 @@ GraphiQL response
 }
 ```
 
+#### Exercise 7.5 Update the 'server details' query to return the times of all of the CPUs\cores installed on the server
+
+An example of the times are shown here: https://nodejs.org/docs/latest/api/os.html#os_os_cpus
+
+They are user, nice, sys etc.
+
+This example is a bit different to the others, as the values can not be obtained by calling 'static' type methods. They are instance properties of the related CPU\code. This will show us how data is passed down from one resolver to the next.
+
+Step 1 - define a `Times` type, with properties for user, nice, sys etc.
+Step 2 - define a property on the CPU type named `times` which is of type `Times`
+Step 3 - Verify that the `Server` resolver is returning a list of CPUs for the `CPUList` field
+Step 4 - Add a key in `resolvers` for the `CPU` type if you don't already have one
+Step 5 - In `resolvers.CPU` add a resolver for `times` - this resolver function takes an argument called 'cpuObj'
+Step 6 - make the resolver from step 5 return the `times` object e.g. `cpuObj.times`
+Step 7 - verify that this is working in GrpahiQL
+
+
 ### checkpoint
 
 The solution can be found on branch 07-more-on-types-and-resolvers
