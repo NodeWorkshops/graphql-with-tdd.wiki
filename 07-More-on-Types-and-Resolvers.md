@@ -63,7 +63,7 @@ In our case, the execution begins in the `Query.status` resolver. The schema for
 
 As with most aspects of GrpahQL, it is easier to understand these concepts through examples. In this section we will add a second entry to the `Query` type which will give the clients (GrpahiQL) an alternative key to query on.
 
-# Exercise 7.1 Add a new query which returns the host name of the server
+#### Exercise 7.1 Add a new query which returns the host name of the server
 
 The goal of this exercise is to create a new query that will allow is to query the servers name.
 
@@ -92,13 +92,13 @@ Once this is done, add the resolvers.
 
 Verify that the new endpoint is working as expected in GrpahiQL.
 
-# Exercise 7.2 Update the 'server details' query to return operating system type
+#### Exercise 7.2 Update the 'server details' query to return operating system type
 
 `os.type` will provide this information - https://nodejs.org/docs/latest/api/os.html#os_os_type
 
 This should be another property on the `Server` type.
 
-# Exercise 7.3 Update the 'server details' query to return details of the first CPU\core installed on the server
+#### Exercise 7.3 Update the 'server details' query to return details of the first CPU\core installed on the server
 
 Edit he query so that it can also return details of the first CPU\core returned by `os.cpus()` - https://nodejs.org/docs/latest/api/os.html#os_os_cpus
 
@@ -123,7 +123,7 @@ An example GraphQL query is:
 ```
 
 
-# Exercise 7.4 Update the 'server details' query to return details of ALL CPUs\cores installed on the server
+#### Exercise 7.4 Update the 'server details' query to return details of ALL CPUs\cores installed on the server
 
 In order to return all CPUs\cors we need change the `Server` type to have an array. Assuming you have the following `Server` type:
 
