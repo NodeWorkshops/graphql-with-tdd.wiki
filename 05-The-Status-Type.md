@@ -128,3 +128,6 @@ Test this out in GraphiQL - _you might need to refresh the browser_
 
 // WIP
 The status query is returning an object with an id - that matches the type definition (and it is a scalar), we don't need to explicitly add a resolver for it. 
+
+### Checkpoint
+If you want to grab the solution for this section change to branch: `git checkout 05-the-status-type-solution`
