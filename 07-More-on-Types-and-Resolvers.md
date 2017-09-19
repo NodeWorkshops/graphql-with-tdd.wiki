@@ -64,11 +64,67 @@ As with most aspects of GrpahQL, it is easier to understand these concepts throu
 
 ## Exercise 7.1 Add a new query which returns the host name of the server
 
+The goal of this exercise is to create a new query that will allow is to query the servers name.
+
 Node gives us a way to obtain the host name of the server - https://nodejs.org/docs/latest/api/os.html#os_os_hostname
 
 To use this you need to require it near the top of `./src/server`: `const os = require('os')`. Then you can use all the functions of `os`.
 
-The goal of this exercise is to create a new query that will allow is to query the server for various properties.  
+To create a new query we need to define this in the `typeDefs`. Don't create a second query, add it to the existing `Query`. This could look like this:
+
+const typeDefs = `
+  type Status {
+    code: Int
+    message: String   
+    lastUpdated: String 
+  }
+
+  type Query {
+    status: Status,
+    serverDetails: Server    
+  }
+`
+
+Next we need to define a type for `Server`. This only needs a definition for the `hostName`.
+
+Once this is done, add the resolvers. 
+
+Verify that the new endpoint is working as expected in GrpahiQL.
+
+## Exercise 7.2 Update the 'server details' query to return operating system type
+
+`os.type` will provide this information - https://nodejs.org/docs/latest/api/os.html#os_os_type
+
+This should be another property on the `Server` type.
+
+## Exercise 7.3 Update the 'server details' query to return details of the first CPU\core installed on the server
+
+Edit he query so that it can also return details of the first CPU\core returned by `os.cpus()` - https://nodejs.org/docs/latest/api/os.html#os_os_cpus
+
+The details we are interested in are `model` and `speed`.
+
+To achieve this, define a new type `CPU` (or what ever you prefer to name it). It should contain two properties for the `model` and `speed`.
+
+Modify the code so that these details of the first CPU\core are provided. 
+
+An example GraphQL query is: 
+```
+{
+	serverDetails {
+    hostName
+    osType,
+    CPU {
+      model,
+      speed
+    }
+  }
+}
+```
+
+
+  
+
+  
 
 
 
