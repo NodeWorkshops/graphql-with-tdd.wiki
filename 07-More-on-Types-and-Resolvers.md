@@ -90,15 +90,44 @@ const typeDefs = `
 
 Next we need to define a type for `Server`. This only needs a definition for the `hostName`.
 
-Once this is done, add the resolvers. 
+Once this is done, add the resolvers. Add a resolver named `serverDetails` as a sibling of `status`. Make sure this resolver returns an object (not undefined or null). 
+
+You may choose to implement this resolver in one of these ways:
+
+```javascript
+  Query: {
+    status: () => ({ code: 200, msg: "OK" }),
+    serverDetails: () => os
+  },
+```
+or 
+
+```javascript
+  Query: {
+    status: () => ({ code: 200, msg: "OK" }),
+    serverDetails: () => ({ hostName: os.hostname })
+  },
+```
+Implement the `Server` resolver if required. 
 
 Verify that the new endpoint is working as expected in GrpahiQL.
+
+TODO: Use diagrams to explain these sections 
+Note the chain of execution:
+
+1. The client makes a request
+2. The `serverDetails` resolver was called, and it returned an object
+3. The `Server` resolvers are called (even if they are not explicitly defined)
+3.1 The `Server` resolvers are passed the object returned by the parent `serverDetails` resolver
+4. There are not more non-scalar values to resolve, so the request is sent back to the client
 
 #### Exercise 7.2 Update the 'server details' query to return operating system type
 
 `os.type` will provide this information - https://nodejs.org/docs/latest/api/os.html#os_os_type
 
 This should be another property on the `Server` type.
+
+The chain of execution here is the same as in 7.1.
 
 #### Exercise 7.3 Update the 'server details' query to return details of the first CPU\core installed on the server
 
@@ -109,6 +138,17 @@ The details we are interested in are `model` and `speed`.
 To achieve this, define a new type `CPU` (or what ever you prefer to name it). It should contain two properties for the `model` and `speed`.
 
 Modify the code so that these details of the first CPU\core are provided. 
+
+Note the chain of execution:
+
+1. The client makes a request
+2. The `serverDetails` resolver was called, and it returned an object
+3. The `Server` resolvers are called (even if they are not explicitly defined)
+3.1 The `Server` resolvers are passed the object returned by the parent `serverDetails` resolver
+4. The `CPU` field is a non-scalar field, therefore its resolvers are called
+4.1 The value received by the `CPU` resolvers depends on what was returned by the `CPU` resolver defined in `Server`resolvers 
+
+4. There are not more non-scalar values to resolve, so the request is sent back to the client
 
 An example GraphQL query is: 
 ```
@@ -202,7 +242,7 @@ An example of the times are shown here: https://nodejs.org/docs/latest/api/os.ht
 
 They are user, nice, sys etc.
 
-This example is a bit different to the others, as the values can not be obtained by calling 'static' type methods. They are instance properties of the related CPU\code. This will show us how data is passed down from one resolver to the next.
+This example is a bit different to the others, as the values can not be obtained by calling 'static' type methods. They are instance properties of the related CPU\core. This will show us how data is passed down from one resolver to the next.
 
 1. Define a `Times` type, with properties for user, nice, sys etc.
 2. Define a property on the CPU type named `times` which is of type `Times`
