@@ -104,6 +104,14 @@ You can read about all of the arguments on the [official documentation](http://d
 
 In our case we have defined the parameter as `cpuNumber`. Therefore we can use that to obtain the requested CPU\core
 
+The individual resolver is
+
+```javascript
+cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
+```
+
+Combined with the others
+
 ```javascript
 const resolvers = {
   Query: {
@@ -117,6 +125,35 @@ const resolvers = {
   }
 }
 ```
+
+
+
+#### Add a CPU resolver
+
+The `cpuDetails` resolver uses `os.cpus()` to return an object that represents the required CPU\core.
+
+The type definition for that resolver is ` cpuDetails(cpuNumber: Int): CPU`
+
+Therefore the GraphQL engine knows it needs to resolve that object to a CPU. In order to use this, it looks for a relevant resolver. We will define the `CPU` resolvers now:
+
+```javascript
+const resolvers = {
+  Query: {
+    status: () => ({ code: 200, msg: "OK" }),
+    cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
+  },
+  Status: {
+    code: (obj) => obj.code,
+    message: (obj) => obj.msg,
+    lastUpdated: () => new Date().toString()
+  },
+  CPU: {
+    model: (cpu) => cpu.model,
+    speed: (cpu) => cpu.speed
+  }
+}
+```
+
 
 **Verification**
 
