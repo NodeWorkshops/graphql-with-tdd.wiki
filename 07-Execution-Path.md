@@ -62,7 +62,9 @@ const resolvers = {
 ...
 ```
 
-In the `CPU` type definition `times` is defined as being of type `Times`. This is a non-scalar type, therefore GrpahQL will look for the relevant resolvers for the `Times` type. We need to add those now:
+In the `CPU` type definition `times` is defined as being of type `Times`. This is a non-scalar type, therefore GrpahQL will look for the relevant resolvers for the `Times` type. Those resolvers will be called with whatever object was returned from the `CPU.times` resolver defined above.
+
+Add the resolvers for the `Times` type:
 
 ```javascript
 const resolvers = {
@@ -90,8 +92,13 @@ const resolvers = {
 }
 ```
 
+#### Verification
 
+Use GrpahiQL to verify that this new endpoint is working.
 
+#### Checkpoint
+
+The solution can be found on branch 07-execution-path
 
 
 
