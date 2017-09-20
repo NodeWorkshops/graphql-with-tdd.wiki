@@ -125,4 +125,4 @@ Use GrpahiQL to verify that this new endpoint is working. Note, you will need to
 
 ### checkpoint
 
-The solution can be found on branch 07-more-on-types-and-resolvers
+The solution can be found on branch 06-parameters-in-queries-solution
