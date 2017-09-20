@@ -154,6 +154,7 @@ const resolvers = {
 }
 ```
 
+There will be more on the execution path in a later section. 
 
 **Verification**
 
