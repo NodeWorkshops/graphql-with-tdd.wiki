@@ -134,7 +134,7 @@ The `cpuDetails` resolver uses `os.cpus()` to return an object that represents t
 
 The type definition for that resolver is ` cpuDetails(cpuNumber: Int): CPU`
 
-Therefore the GraphQL engine knows it needs to resolve that object to a CPU. In order to use this, it looks for relevant resolvers. We will define the `CPU` resolvers now:
+Therefore the GraphQL engine knows it needs to resolve that object to an object that conforms to the `CPU` type. In order to do this it looks for relevant resolvers. We will define the `CPU` resolvers now:
 
 ```javascript
 const resolvers = {
