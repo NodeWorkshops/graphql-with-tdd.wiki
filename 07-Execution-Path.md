@@ -14,5 +14,84 @@ cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
 
 In this case, an object is returned from the `cpuDetails` resolver. According to the schema, this object needs to be resolved to a `CPU` type. GraphQL then calls the relevant resolvers. Each of these resolvers are called, and passed in the object that was returned by `cpuDetails`. 
 
+```javascript
+  CPU: {
+    model: (cpu) => cpu.model,
+    speed: (cpu) => cpu.speed
+  }
+```
+
+In this case, the `cpu` variable will be what ever was returned from `cpuDetails`. This is a kind of parent child relationship between a query and a type. This relationship also exists between types. We will see an example of that next.
+
+### Exercise - Returning times for a CPU\core
+
+In this section we will also returns the `times` as shown here: https://nodejs.org/docs/latest/api/os.html#os_os_cpus
+
+#### Define a Times Type
+
+Under `typeDefs`, define a type that has properties for each of the time entries. These include user, nice, sys, idle, irq.
+
+#### Add a Times field to the CPU type
+
+Add a times field to the the CPU type e.g.
+
+```
+  type CPU {
+    model: String
+    speed: Int
+    times: Times
+  }
+```
+ 
+#### Add the resolvers
+
+Firstly we need to add a resolver under the CPU key, to _help_ GraphQL resolve the `times` value
+
+```javascript
+const resolvers = {
+...
+...
+...
+  CPU: {
+    model: (cpu) => cpu.model,
+    speed: (cpu) => cpu.speed,
+    times: (cpu) => cpu.times
+  }
+...
+...
+...
+```
+
+In the `CPU` type definition `times` is defined as being of type `Times`. This is a non-scalar type, therefore GrpahQL will look for the relevant resolvers for the `Times` type. We need to add those now:
+
+```javascript
+const resolvers = {
+  Query: {
+    status: () => ({ code: 200, msg: "OK" }),
+    cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
+  },
+  Status: {
+    code: (obj) => obj.code,
+    message: (obj) => obj.msg,
+    lastUpdated: () => new Date().toString()
+  },
+  CPU: {
+    model: (cpu) => cpu.model,
+    speed: (cpu) => cpu.speed,
+    times: (cpu) => cpu.times
+  },
+  Times: {
+    user: (times) => times.user,
+    user: (times) => times.nice,
+    user: (times) => times.sys,
+    user: (times) => times.idle,
+    user: (times) => times.irq
+  }
+}
+```
+
+
+
+
 
 
