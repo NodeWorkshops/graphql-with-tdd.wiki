@@ -1,4 +1,4 @@
-Picking up from the last section we have code which behaves similarly to:
+Picking up from the last section we have code which is similar to:
 
 ./src/server.js
 
@@ -69,9 +69,31 @@ const os = require('os')
 
 #### Specify the CPU type
 
-
-
+Define a CPU type within `typeDefs`. This will be similar to `Status`. It should only have fields for `model` and `speed`.
  
+#### Specify the cpuDetails on the `Query` type
+
+Next we need to update the `Query` type to allow a client to request the details of a CPU\core. We need to allow client to specify an a number to indicate which CPU\core to report on. To allow this the `Query` type defined under `typeDefs` should be changed from:
+
+```
+  type Query {
+    status: Status    
+  }
+```
+
+To 
+
+```
+  type Query {
+    status: Status    
+    cpuDetails(cpuNumber: Int): CPU
+  }
+```
+
+#### Add a cpuDetails resolver
+
+The client is going to specify exactly which CPU they are interested in by specifying the `cpuNumber` parameter. GraphQL will pass this value to the resolver when executing it.  
+
 
 # Exercises
 
