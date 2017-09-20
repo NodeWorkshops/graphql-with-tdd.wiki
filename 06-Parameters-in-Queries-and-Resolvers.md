@@ -53,6 +53,21 @@ app.listen(PORT)
 
 In this section we will add a second entry to the `Query` type which will give the client an alternative key to query on. The objective here is to return the details of a single CPU\Core of the server. The details we are interested in are `model` and `speed`. The client will send a parameter specifying which CPU\core to report on. 
 
+In order to obtain these details we will be using the OS module - https://nodejs.org/docs/latest/api/os.html#os_os
+
+It the OS module provides a method `cpus` which returns an array of objects containing information about each CPU\core installed. 
+
+### Exercise return details about a specific server CPU\core  
+
+#### Require the OS module
+
+In order to use this module we need to require near the top of `server.js`
+
+```
+const os = require('os')
+```
+
+#### Specify the CPU type
 
 
 
