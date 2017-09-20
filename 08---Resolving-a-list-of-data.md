@@ -34,7 +34,7 @@ GraphQL takes the list of objects returned by `os.cpus()` and resolves them one 
 
 Use GraphiQL to test this new query. 
 
-### checkpoint
+### Checkpoint
 
 The solution can be found on branch 08-lists
 
