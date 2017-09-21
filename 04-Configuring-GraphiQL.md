@@ -58,4 +58,6 @@ In the left column type the following:
 ```
 You might notice the type assistance. 
 
-Run the query by pressing the `play` button and the result will appear on the right. 
+Run the query by pressing the `play` button and the result will appear on the right.
+
+If you want to grab the solution for this section change to branch: git checkout 04-configure-graphiql-solution
