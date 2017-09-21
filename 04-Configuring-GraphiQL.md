@@ -1,4 +1,4 @@
-One of the key benefits of GrpahQL is the tooling. GraphiQL is great example of this, it is an example of the rich tools a defined schema enables. Officially GraphiQL is a graphical interactive in-browser GraphQL IDE - https://github.com/graphql/graphiql
+One of the key benefits of GraphQL is the tooling. GraphiQL is great example of this, it is an example of the rich tools a defined schema enables. Officially GraphiQL is a graphical interactive in-browser GraphQL IDE - https://github.com/graphql/graphiql
 
 
 To use GraphiQL within Apollo Server we need use `graphiqlExpress` from `apollo-server-express` and configure it as middleware.
