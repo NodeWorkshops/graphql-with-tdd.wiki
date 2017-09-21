@@ -109,7 +109,8 @@ npm run dev
 It should restart when ever you change a file.  
 
 
-If you want the latest version of this, please checkout 02-configure-express-solution
+If you want the latest version of this, please commit and checkout 02-configure-express-solution
 ```
+git commit -a -m 'package config'
 git checkout 02-configure-express-solution
 ```
