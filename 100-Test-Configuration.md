@@ -3,6 +3,7 @@ In this section we will start moving towards test driven development. We will be
 ```
 100-test-configuration
 ```
+_Note: do not switch to `100-test-configuration-solution` by mistake_
 
 This is similar to the setup we had in section 04, with a simple status message being returned. Next up we need to install the required testing tools
 
