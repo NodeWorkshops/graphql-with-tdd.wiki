@@ -143,5 +143,5 @@ Test that the query still works.
 Go through all the resolvers related to resolving `cpuDetails` and `cpuList`. Remove or comment out all 'trivial resolvers'. Make sure you keep testing as you go...
 
 ### Checkpoint
-If you want to grab the solution for this section change to branch: `git checkout 09-trivial-resolvers`
+If you want to grab the solution for this section change to branch: `git checkout 09-trivial-resolvers-solution`
 
