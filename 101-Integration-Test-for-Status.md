@@ -82,32 +82,22 @@ Now we can create an integration test for the status query. Open `appTest.js`, r
 const request = require('supertest')
 const app = require('../app')
 
-describe('Express status', () => {
-   test('It should respond with a sucess message', async () => {
-       const response = await request(app).get('/status')
-       expect(response.statusCode).toBe(200)
-       expect(response.body.code).toBe(200)
-       expect(response.body.message).toBe("Express status: OK")
-   });
-});
+describe('Graphql status', () => {
+    test('It should respond with a success message', async () => {
+        const response = await request(app)
+            .post('/graphql')
+            .send({'query': 'query  { status }'})
+        expect(response.statusCode).toBe(200)
+        expect(response.body.data.status).toBe("GrpahQL status: OK")
+    });
+ });
+ 
 ```
 
+#### Verification
 
-```javascript
+Make sure that you have one test passing and no tests failing.
 
-```
+#### Checkpoint 
 
-
-```javascript
-
-```
-
-
-```javascript
-
-```
-
-
-```javascript
-
-```
+To get the solution to this section checkout: 100-test-configuration-solution
