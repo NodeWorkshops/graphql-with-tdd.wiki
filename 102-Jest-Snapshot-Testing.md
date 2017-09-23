@@ -60,5 +60,5 @@ _Note:_ these snapshots should be checked in to Git
 
 #### Checkpoint
 
-To get a working version of this section checkout 
+To get a working version of this section checkout 102-snapshot-testing-solution 
 
