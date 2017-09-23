@@ -34,7 +34,7 @@ console.log(`Express running on ${PORT}`)
 app.listen(PORT)
 ```
 
-This sets up Apollo Server as express middle-ware. The Apollo Server will handle all `POST` requests to `/graphql`. We will will look at this code in more detail later, for now we just want to get a running example up. We can't use this endpoint yet as we are missing a schema - which is needed by any GrpahQL server.
+This sets up Apollo Server as express middle-ware. The Apollo Server will handle all `POST` requests to `/graphql`. We will will look at this code in more detail later, for now we just want to get a running example up. We can't use this endpoint yet as we are missing a schema - which is needed by any GraphQL server.
 
 In this section we will create a minimal schema to manually test the GraphQL setup. First we create the types and the resolvers in `./src/server.js`
 
