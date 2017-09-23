@@ -100,4 +100,4 @@ Make sure that you have one test passing and no tests failing.
 
 #### Checkpoint 
 
-To get the solution to this section checkout: 101-integration-test-for-status
+To get the solution to this section checkout: 101-integration-test-for-status-solution
