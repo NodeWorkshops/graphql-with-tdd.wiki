@@ -60,7 +60,7 @@ There is also an HTML test coverage report at `./coverage/lcov-report/index.html
 
 #### Checkpoint
 
-If you want to get the solution of this section checkout:  
+If you want to get the solution of this section checkout: 100-test-configuration-solution
 
 
 
