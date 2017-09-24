@@ -21,7 +21,7 @@ In this case we only had one property to check on the body namely status. With l
 
 To learn more about snapshot testing read this: https://facebook.github.io/jest/docs/en/snapshot-testing.html#content
 
-Nest we will update the test to use the snapshot mechanism
+Next we will update the test to use the snapshot mechanism
 
 Change this
 ```javascript
