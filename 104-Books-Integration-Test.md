@@ -18,7 +18,7 @@ describe('Fetching books', () => {
  
 ```
 
-This should fail at this stage. This is a high level integration test, it is a type of sanity check to make sure the endpoint is serving the data. We will write a more thorough test next as we flesh out the schema. 
+This should fail at this stage. This is a high level integration test, it is a type of sanity check to make sure the endpoint is serving the data. We will write a more thorough test when we flesh out the schema. Next up we cover mocking in Jest. 
 
 #### Checkpoint
 
