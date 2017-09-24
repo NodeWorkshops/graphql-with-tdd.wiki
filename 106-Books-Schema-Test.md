@@ -1,4 +1,4 @@
-In the previous section we tested agains the express app. In this section we peal back a layer and write a test against the actual schema. 
+In a previous section we tested agains the express app. In this section we peal back a layer and write a test against the actual schema. 
 
 In oder to do this we would need to expose the schema. We can achieve this by extracting the schema into a new file (`schema.js`) and importing it in `app.js`
 
