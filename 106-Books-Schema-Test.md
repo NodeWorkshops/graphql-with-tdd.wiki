@@ -1,6 +1,4 @@
-In a previous section we tested agains the express app. In this section we peal back a layer and write a test against the actual schema. 
-
-In oder to do this we would need to expose the schema. We can achieve this by extracting the schema into a new file (`schema.js`) and importing it in `app.js`
+In a previous section we tested against the express app. In this section we peel back a layer and write a test against the actual schema. In oder to do this we would need to expose the schema. We can achieve this by extracting the schema into a new file (`schema.js`) and importing it in `app.js`
 
 ```javascript
 // ./src/schema.js
@@ -27,7 +25,7 @@ App is reduced to
 
 ```javascript
 // ./src/app.js 
-// ./src/app.js 
+
 const express = require('express')
 const bodyparser = require('body-parser')
 const { graphqlExpress, graphiqlExpress } = require('apollo-server-express')
@@ -49,5 +47,33 @@ Ensure that only 1 test is failing (booksIntegrationTests.js)
 ### Testing the schema
 
 Next we write a test interacting directly against the schema object
+
+```javascript
+// ./src/booksSchemaTests.js
+jest.mock('axios')
+
+const { graphql } = require('graphql')
+const schema = require('../schema')
+
+describe('Books schema', () => {
+    test('It should respond with a list of all the books', async () => {
+        const query = '{ books { name, isbn } }'
+        const result = await graphql(schema, query)
+        expect(result.data.length).toBe(10)
+        expect(result.data[0].name).toBe("A Game of Thrones")
+        expect(result.data[0].isbn).toBe("978-0553103540")      
+        expect(result.data[2].name).toBe("A Storm of Swords")
+        expect(result.data[9].isbn).toBe("978-0345537263")            
+    });
+ });
+```
+
+#### Verification
+
+Run all the tests, and you should have 2 failing tests
+
+#### Checkpoint
+
+To get the solution to this section checkout 106-books-schema-test
 
 
