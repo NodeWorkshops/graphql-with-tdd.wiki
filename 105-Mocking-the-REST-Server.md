@@ -36,6 +36,19 @@ Next add a new folder called `__mockData__` adjacent to node_modules. Using your
 ...
 ```
 
+Finally add the following to booksIntegrationTests
+
+```javascript
+// ./src/booksIntegrationTests.js
+jest.mock('axios')
+
+const request = require('supertest')
+...
+...
+...
+```
+
+Now when we start using axios we will use the mock instead of the real library.
 
 Here is am important note from the Jest documentation 
 
