@@ -91,3 +91,14 @@ describe('resolvers - Query.books', () => {
     });
  });
 ```
+
+
+#### Verification
+
+At this point you should have 4 tests failing
+
+#### Checkpoint
+
+Get the solution up to here by checking out 
+
+ 
