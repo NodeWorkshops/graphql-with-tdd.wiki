@@ -44,3 +44,8 @@ What is interesting about the `Query.books` resolver is that it returns a promis
 
 #### Verification
 
+Run all 4 tests, and they should all should pass!!!!
+
+# Checkpoint
+
+To the get the solution checkout 108-fetching-data-from-rest-solution
