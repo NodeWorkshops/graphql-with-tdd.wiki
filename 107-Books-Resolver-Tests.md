@@ -78,7 +78,7 @@ Resolvers for `Book` are trivial, so we will not implement them and they cannot 
 
 #### Verification
 
-At this point you should have 4 tests failing
+At this point you should have 3 tests failing
 
 #### Checkpoint
 
