@@ -104,7 +104,7 @@ You can read about all of the arguments on the [official documentation](http://d
 
 In our case we have defined the parameter as `cpuNumber`. Therefore we can use `args.cpuNumber` to obtain the requested CPU\core
 
-Complete the `cpuDetails` resolver below, using `args.cpuNumber` to return the requested item from `os.cpus()`.
+Complete the `cpuDetails` resolver below, using `args.cpuNumber` to return the requested object from `os.cpus()`.
 
 ```javascript
 const resolvers = {
