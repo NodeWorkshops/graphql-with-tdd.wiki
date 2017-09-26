@@ -4,5 +4,7 @@
 
 * Does snapshot testing hinder TDD (when testing first)?
 
+* Does `async/await` help to make tests more simple or more complicated?
+
 
 
