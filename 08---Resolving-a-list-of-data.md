@@ -21,7 +21,7 @@ const resolvers = {
   Query: {
     status: () => ({ code: 200, msg: "OK" }),
     cpuDetails: (obj, args) => os.cpus()[args.cpuNumber],
-    cpuList: () =>  os.cpus()
+    cpuList: () =>  // add the missing resolver
   },
 ...
 ...
