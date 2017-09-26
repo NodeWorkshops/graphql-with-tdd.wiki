@@ -2,6 +2,8 @@
 
 In this workshop we will introduce GraphQL. We will start with the basics and work our way towards implementing a fully functional GraphQL server using a TDD approach.  
 
+The workshop has two main sections. The first section will go into details about GraphQL, specifically about making a query (fetching data). In the second section we will cover ways of testing a GraphQL server using Jest. All the examples will use Apollo Server.
+
 ## Prerequisites
 Make sure you have:
 * Git version 1.6.6 or later
