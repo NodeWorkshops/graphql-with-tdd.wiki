@@ -6,3 +6,5 @@ There are two different ways to define a schema namely GraphQL schema language a
 
 
 Here is another link related to this topic: https://github.com/graphql/graphql-js/issues/596
+
+The philosophy of Apollo graphql-tools is to use the GrpahQL schema language: http://dev.apollodata.com/tools/graphql-tools/index.html#recommendations
