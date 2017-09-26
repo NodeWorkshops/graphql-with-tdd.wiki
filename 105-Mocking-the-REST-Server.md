@@ -54,6 +54,8 @@ Here is am important note from the Jest documentation
 
 > When a manual mock exists for a given module, Jest's module system will use that module when explicitly calling jest.mock('moduleName'). However, manual mocks will take precedence over node modules even if jest.mock('moduleName') is not called. To opt out of this behavior you will need to explicitly call jest.unmock('moduleName') in tests that should use the actual module implementation.
 
+Refer to the [official docs](https://facebook.github.io/jest/docs/en/manual-mocks.html#content) to see how to make the manual mocks more flexible. 
+
 #### Checkpoint
 
 To get the solution to this section go checkout 105-mocking-rest-api-solution
