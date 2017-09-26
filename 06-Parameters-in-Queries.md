@@ -102,21 +102,15 @@ You can read about all of the arguments on the [official documentation](http://d
 
 > args: An object with the arguments passed into the field in the query. For example, if the field was called with author(name: "Ada"), the args object would be: { "name": "Ada" }.
 
-In our case we have defined the parameter as `cpuNumber`. Therefore we can use that to obtain the requested CPU\core
+In our case we have defined the parameter as `cpuNumber`. Therefore we can use `args.cpuNumber` to obtain the requested CPU\core
 
-The individual resolver is
-
-```javascript
-cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
-```
-
-Combined with the others
+Complete the `cpuDetails` resolver below, using `args.cpuNumber` to return the requested item from `os.cpus()`.
 
 ```javascript
 const resolvers = {
   Query: {
     status: () => ({ code: 200, msg: "OK" }),
-    cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
+    cpuDetails: (obj, args) => // complete this resolver function
   },
   Status: {
     code: (obj) => obj.code,
@@ -132,15 +126,15 @@ const resolvers = {
 
 The `cpuDetails` resolver uses `os.cpus()` to return an object that represents the required CPU\core.
 
-The type definition for that resolver is ` cpuDetails(cpuNumber: Int): CPU`
+The type definition for that resolver is `cpuDetails(cpuNumber: Int): CPU`
 
-Therefore the GraphQL engine knows it needs to resolve that object to an object that conforms to the `CPU` type. In order to do this it looks for relevant resolvers. We will define the `CPU` resolvers now:
+Therefore the GraphQL engine knows it needs to resolve that object to an object that conforms to the `CPU` type. In order to do this it looks for relevant resolvers. The `CPU.model` resolver is completed below. Add that and the `CPU.speed` resolver to your code.
 
 ```javascript
 const resolvers = {
   Query: {
     status: () => ({ code: 200, msg: "OK" }),
-    cpuDetails: (obj, args) => os.cpus()[args.cpuNumber]
+    cpuDetails: (obj, args) => // complete this resolver function, from previous section 
   },
   Status: {
     code: (obj) => obj.code,
@@ -149,7 +143,7 @@ const resolvers = {
   },
   CPU: {
     model: (cpu) => cpu.model,
-    speed: (cpu) => cpu.speed
+    speed: (cpu) => // complete this resolver function
   }
 }
 ```
@@ -161,6 +155,6 @@ There will be more on the execution path in a later section.
 Use GrpahiQL to verify that this new endpoint is working. Note, you will need to use a named parameter to specify the `cpuNumber`.
 
 
-### checkpoint
+### Checkpoint
 
 The solution can be found on branch 06-parameters-in-queries-solution
