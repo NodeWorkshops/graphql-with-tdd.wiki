@@ -127,7 +127,7 @@ app.listen(PORT)
 
 Test this out in GraphiQL - _you might need to refresh the browser_
 
-*Note that in you query you can select all the fields or a subset of them.*
+*Note: in your query you can select all the fields or a subset of them*
 
 ### Exercise 5.1. lastUpdated
 
