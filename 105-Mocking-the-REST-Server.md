@@ -51,7 +51,7 @@ const request = require('supertest')
 
 Now when we start using axios we will use the mock instead of the real library.
 
-Here is am important note from the Jest documentation 
+Here is an important note from the Jest documentation 
 
 > When a manual mock exists for a given module, Jest's module system will use that module when explicitly calling jest.mock('moduleName'). However, manual mocks will take precedence over node modules even if jest.mock('moduleName') is not called. To opt out of this behavior you will need to explicitly call jest.unmock('moduleName') in tests that should use the actual module implementation.
 
