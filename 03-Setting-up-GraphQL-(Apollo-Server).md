@@ -99,6 +99,8 @@ Click `Send`, and scroll down to the bottom to see the response, which should lo
 }
 ```
 
+Refer to this [StackOverflow response](https://stackoverflow.com/a/46367177/259477) to learn more about the shape of this request.
+
 ## What have I done?
 
 In this section we configured a GrpahQL server - this was the Apollo Server implementation. In the Apollo server the schema is defined by defining `types` and related `resolver` functions. These are combined by `makeExecutableSchema` to create a GraphQL schema which Apollo Server (graphqlExpress) can use. We will dig a bit deeper into `types` and `resolver` functions in later sections.  
