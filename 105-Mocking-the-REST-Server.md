@@ -19,7 +19,8 @@ To implement a manual mock on jest, we need to create a `__mocks__` folder. As w
 Add the following
 
 ```javascript
-const books = require('../__mockData__')
+// ./__mocks__/axios.js
+const books = require('../__mockData__/books')
 const axios = jest.genMockFromModule('axios')
 
 axios.get = (url) => Promise.resolve({ data: books })
