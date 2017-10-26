@@ -84,10 +84,10 @@ const resolvers = {
   },
   Times: {
     user: (times) => times.user,
-    user: (times) => times.nice,
-    user: (times) => times.sys,
-    user: (times) => times.idle,
-    user: (times) => times.irq
+    nice: (times) => times.nice,
+    sys: (times) => times.sys,
+    idle: (times) => times.idle,
+    irq: (times) => times.irq
   }
 }
 ```
