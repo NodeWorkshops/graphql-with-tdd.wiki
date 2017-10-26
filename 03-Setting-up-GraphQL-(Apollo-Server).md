@@ -40,7 +40,7 @@ In this section we will create a minimal schema to manually test the GraphQL set
 
 ```javascript
 const express = require('express')
-const bodyparser = require('body-parser')
+const bodyParser = require('body-parser')
 const { graphqlExpress } = require('apollo-server-express')
 const { makeExecutableSchema } = require('graphql-tools')
 
