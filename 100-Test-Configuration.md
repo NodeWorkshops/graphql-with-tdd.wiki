@@ -37,7 +37,7 @@ To verify that jest is installed and working the following folder
 Within that folder create a file called `appTest.js` with the following content
 
 ```javascript
-// ./src/appTest.js
+// ./src/__tests__/appTest.js
 
 describe('Example test', () => {
    test('It should pass', async () => {
